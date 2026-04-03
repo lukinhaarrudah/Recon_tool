@@ -4,7 +4,7 @@ import concurrent.futures
 import urllib3
 import sys
 
-# Desabilitar avisos de certificados SSL inválidos 
+# Desabilitar avisos de certificados SSL inválidos
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 class SimpleRecon:
@@ -16,7 +16,7 @@ class SimpleRecon:
         self.alive_urls = []
 
     def banner(self):
-        b = """
+        b = r"""
     ____                           ______            __ 
    / __ \___  _________  ____     /_  __/___  ____  / / 
   / /_/ / _ \/ ___/ __ \/ __ \     / / / __ \/ __ \/ /  
@@ -94,7 +94,7 @@ class SimpleRecon:
             print("[-] Nenhum subdomínio encontrado. Saindo...")
             sys.exit(0)
 
-        # 2. Probing 
+        # 2. Probing
         print("\n[*] Iniciando HTTP/HTTPS probing...")
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.threads) as executor:
             # Mapeia a função probe_url para todos os subdomínios encontrados usando threads
