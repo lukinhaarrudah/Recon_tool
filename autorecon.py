@@ -4,7 +4,7 @@ import concurrent.futures
 import urllib3
 import sys
 
-# Desabilitar avisos de certificados SSL inválidos (comum em testes de Bug Bounty)
+# Desabilitar avisos de certificados SSL inválidos 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 class SimpleRecon:
@@ -38,7 +38,6 @@ class SimpleRecon:
                 data = response.json()
                 for entry in data:
                     name = entry['name_value']
-                    # O crt.sh às vezes retorna múltiplos subdomínios juntos separados por newline
                     if '\n' in name:
                         for sub in name.split('\n'):
                             self.subdomains.add(sub.strip().lower())
@@ -95,7 +94,7 @@ class SimpleRecon:
             print("[-] Nenhum subdomínio encontrado. Saindo...")
             sys.exit(0)
 
-        # 2. Probing (Verificar quais estão vivos)
+        # 2. Probing 
         print("\n[*] Iniciando HTTP/HTTPS probing...")
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.threads) as executor:
             # Mapeia a função probe_url para todos os subdomínios encontrados usando threads
@@ -119,7 +118,7 @@ class SimpleRecon:
                 print(f"[-] Erro ao salvar arquivo: {e}")
 
 if __name__ == '__main__':
-    # Configuração de argumentos de linha de comando para parecer profissional
+    
     parser = argparse.ArgumentParser(description="Ferramenta básica de automação de Recon para Bug Bounty")
     parser.add_argument("-d", "--domain", required=True, help="Domínio alvo (ex: target.com)")
     parser.add_argument("-t", "--threads", type=int, default=15, help="Número de threads para o HTTP probing (default: 15)")
