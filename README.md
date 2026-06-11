@@ -15,7 +15,7 @@ It queries public APIs (like crt.sh and HackerTarget) to discover subdomains, an
 Ensure you have Python 3 installed. Clone this repository and install the required dependencies:
 
 ```bash
-git clone https://github.com/SEU_USUARIO/AutoRecon.git
+git clone https://github.com/lukinhaarrudah/AutoRecon.git
 cd AutoRecon
 pip install -r requirements.txt
 ```
